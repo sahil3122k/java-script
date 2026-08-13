@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <style>
+    #click
+    {
+      height: 500px;
+      width:500px;
+    }
+    .odd{
+      background-color: blue;
+    }
+    .even{
+      background-color: brown;
+    }
+  </style>
+  <h3 id="gretting"></h3>
+  <button  class='click' onclick="tap_count()">0</button>
+  <script>
+    function greet(person_name=' Dear'){
+    let date=new Date();
+    let hours=date.getHours();
+    let heading=document.querySelector('#gretting')
+    if(hours>=5&& hours<12){
+      heading.innerHTML=`Good Morning ${person_name}`
+    }else if(hours>12&& hours<18){
+      heading.innerHTML=`Good Afternoon${person_name}`
+    }else{
+      heading.innerHTML=`Good Night ${ person_name}`
+    }
+  }
+  greet()
+  let no_of_click=localStorage.getItem('no_of_click')||0;
+  function tap_count(){
+    let button=document.querySelector('.click')
+    no_of_click++;
+    localStorage.setItem('no_of_click',no_of_click)
+    button.innerText=no_of_click;
+    if(no_of_click%2===0){
+     button.classList.remove('odd');
+     button.classList.add('even')
+    }else{
+      button.classList.remove('even');
+      button.classList.add('odd')
+
+    }
+
+  }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="calculator.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>calculator</title>
+</head>
+<body>
+  <div id="calculator">
+    <input type="text" id="display">
+    <div class="buttoncontainer">
+      <button class="button" onclick="show='';document.querySelector('#display').value=show ">C</button>
+      <button class="button" onclick="show+=1 ;document.querySelector('#display').value=show;">1</button>
+      <button class="button"  onclick="show+=2 ;document.querySelector('#display').value=show;">2</button>
+      <button class="button"onclick="show+='+' ;document.querySelector('#display').value=show;">+</button>
+      <button class="button"onclick="show+=3 ;document.querySelector('#display').value=show;">3</button>
+      <button class="button"onclick="show+=4 ;document.querySelector('#display').value=show;">4</button>
+      <button class="button"onclick="show+='-' ;document.querySelector('#display').value=show;">-</button>
+      <button class="button"onclick="show+=5 ;document.querySelector('#display').value=show;">5</button>
+      <button class="button"onclick="show+=6 ;document.querySelector('#display').value=show;">6</button>
+      <button class="button"onclick="show+='*';document.querySelector('#display').value=show;">*</button>
+      <button class="button"onclick="show+=7 ;document.querySelector('#display').value=show;">7</button>
+      <button class="button"onclick="show+=8 ;document.querySelector('#display').value=show;">8</button>
+      <button class="button"onclick="show+='/';document.querySelector('#display').value=show;">/</button>
+
+      <button class="button"onclick="let result=eval(show) ;document.querySelector('#display').value=result;">=</button>
+      <button class="button"onclick="show+=9 ;document.querySelector('#display').value=show;">9</button>
+      <button class="button"onclick="show+=0;document.querySelector('#display').value=show;">0</button>
+      <button class="button"onclick="show+='.' ;document.querySelector('#display').value=show;">.</button>
+    </div>
+  </div>
+  <script>
+    let show='';
+    document.querySelector('#display').value=show;
+  </script>
+  
+</body>
+</html>

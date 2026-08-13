@@ -1,0 +1,94 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Game</title>
+  <style>
+    body { text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Bat Ball Stump Game</h1>
+
+  <!-- Buttons for user's choice -->
+   
+  <button onclick="playGame('Bat')"><img src="practice exercise/function/bat.jpg" alt="bat"></button>
+  <button onclick="playGame('Ball')"><img src="practice exercise/function/ball.jpg" alt="ball"></button>
+  <button onclick="playGame('Stump')"><img src="practice exercise/function/stump.jpeg" alt="stump"></button>
+  <button onclick="resetScore()">Reset</button>
+
+  <!-- Display sections -->
+  <h3 id="user_move">You chose: </h3>
+  <h3 id="computer_move">Computer chose: </h3>
+  <h3 id="result">Result: </h3>
+  <h3 id="score">Score - Wins: 0, Losses: 0, Ties: 0</h3>
+
+  <script>
+    // Initialize score from localStorage or set to default if not found
+    let scoreStr = localStorage.getItem('score');
+    let score = scoreStr ? JSON.parse(scoreStr) : { win: 0, lost: 0, tie: 0 };
+
+    // Update the score display
+    function updateScoreDisplay() {
+      document.getElementById("score").innerText = `Score - Wins: ${score.win}, Losses: ${score.lost}, Ties: ${score.tie}`;
+    }
+    updateScoreDisplay();
+
+    // Generate computer's choice
+    function generated_computer_choise() {
+      let random_number = Math.random() * 3;
+      if (random_number <= 1) {
+        computer_choise = 'Bat';
+      } else if (random_number <= 2) {
+        computer_choise = 'Ball';
+      } else {
+        computer_choise = 'Stump';
+      }
+    }
+
+    // Determine result of the game
+    function result(userChoice, computerChoice) {
+      if (userChoice === computerChoice) {
+        score.tie++;
+        return "It's a tie";
+      }
+      if (
+        (userChoice === 'Bat' && computerChoice === 'Ball') ||
+        (userChoice === 'Ball' && computerChoice === 'Stump') ||
+        (userChoice === 'Stump' && computerChoice === 'Bat')
+      ) {
+        score.win++;
+        return "User has won!";
+      } else {
+        score.lost++;
+        return "Computer has won!";
+      }
+    }
+
+    // Main game function
+    function playGame(userChoice) {
+      generated_computer_choise();
+      let resultMsg = result(userChoice, computer_choise);
+
+      // Display moves and result
+      document.getElementById("user_move").innerText = `You chose: ${userChoice}`;
+      document.getElementById("computer_move").innerText = `Computer chose: ${computer_choise}`;
+      document.getElementById("result").innerText = `Result: ${resultMsg}`;
+      
+      // Update and save score
+      localStorage.setItem('score', JSON.stringify(score));
+      updateScoreDisplay();
+    }
+
+    // Reset score function
+    function resetScore() {
+      score = { win: 0, lost: 0, tie: 0 };
+      localStorage.setItem('score', JSON.stringify(score));
+      updateScoreDisplay();
+      document.getElementById("user_move").innerText = "You chose: ";
+      document.getElementById("computer_move").innerText = "Computer chose: ";
+      document.getElementById("result").innerText = "Result: ";
+    }
+  </script>
+</body>
+</html>

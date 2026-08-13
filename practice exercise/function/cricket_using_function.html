@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cricket game</title>
+</head>
+<body>
+  <style>
+    body{text-align: center;}
+  </style>
+  <h1>Bat Ball Stump Game</h1>
+  <button onclick="const user_choise_msg='you have chosen bat';
+  generated_computer_choise();
+  computer_choise_msg=`computer choise is ${computer_choise}`;
+  if(computer_choise==='Ball'){
+    result_msg='user has won..';
+  }else if(computer_choise==='Bat'){
+   result_msg=`it's a tie`;
+  }else if(computer_choise==='Stump'){
+    result_msg='computer has won..';
+  }
+
+  alert(`${user_choise_msg }  ${ computer_choise_msg} and ${ result_msg}`)
+  
+  ">Bat</button>
+
+  <button onclick="user_choise_msg='you have chosen Ball';
+generated_computer_choise();
+computer_choise_msg=`computer choise is ${computer_choise}`;
+
+  if(computer_choise==='Ball'){
+    result_msg=`it's a tie`;
+  }else if(computer_choise==='Bat'){
+   result_msg='computer has won..';
+  }else if(computer_choise==='Stump'){
+    result_msg='user has won..';
+  }
+  alert(`${user_choise_msg }  ${ computer_choise_msg} and ${ result_msg}`)
+
+  ">Ball</button>
+
+  <button onclick="user_choise_msg='you have chosen stump';
+generated_computer_choise();
+computer_choise_msg=`computer choise is ${computer_choise}`;
+  if(computer_choise==='Ball'){
+    result_msg='computer has won..';
+  }else if(computer_choise==='Bat'){
+   result_msg='user has won..';
+  }else if(computer_choise==='Stump'){
+    result_msg=`it's a tie`;
+  }
+  alert(`${user_choise_msg }  ${ computer_choise_msg} and ${ result_msg}`)
+  
+  ">Stump</button>
+  <script>
+    let computer_choise;
+    let result_msg;
+   
+    function generated_computer_choise(){
+      let random_number=Math.random()*3;
+  if(random_number>0 && random_number<=1){
+     cumputer_choise='Bat';
+  }else if(random_number>1 && random_number<=2){
+    computer_choise='Ball';
+  }else{
+    computer_choise='Stump';
+  }
+    }
+    // or short karna hai
+  </script>
+</body>
+</html>
